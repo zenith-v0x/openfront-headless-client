@@ -1,0 +1,1740 @@
+{
+ "commit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059",
+ "vectors": [
+  {
+   "name": "client_ping",
+   "kind": "client",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "ping",
+    "sentAt": 300
+   },
+   "hex": "02ac02"
+  },
+  {
+   "name": "client_join_min",
+   "kind": "client",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "join",
+    "token": "11111111-1111-4111-8111-111111111111",
+    "gameID": "aAb3dEf7H9",
+    "username": "Alice",
+    "clanTag": null,
+    "turnstileToken": null,
+    "gitCommit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059",
+    "platform": "web",
+    "device": "desktop"
+   },
+   "hex": "04e52431313131313131312d313131312d343131312d383131312d3131313131313131313131310a6141623364456637483905416c69636528353539336266666432386265623362386166366535613834633462343536366336346266663035390000"
+  },
+  {
+   "name": "client_join_full",
+   "kind": "client",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "join",
+    "token": "11111111-1111-4111-8111-111111111111",
+    "gameID": "aAb3dEf7H9",
+    "username": "Bob99",
+    "clanTag": "ABC",
+    "cosmetics": {
+     "flag": "country:fr",
+     "color": "#00ff00",
+     "patternName": "dots",
+     "patternColorPaletteName": "pal",
+     "skinName": "skin1",
+     "crownName": "crown1",
+     "effects": {
+      "warship": "eff1"
+     },
+     "verified": true,
+     "anonymize": "hide_card"
+    },
+    "turnstileToken": "turnstile-token-xyz",
+    "spectator": true,
+    "gitCommit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059",
+    "platform": "steam",
+    "device": "mobile"
+   },
+   "hex": "04fa2431313131313131312d313131312d343131312d383131312d3131313131313131313131310a6141623364456637483905426f62393903414243ff030a636f756e7472793a6672072330306666303004646f74730370616c05736b696e310663726f776e31010777617273686970046566663102137475726e7374696c652d746f6b656e2d78797a28353539336266666432386265623362386166366535613834633462343536366336346266663035390101"
+  },
+  {
+   "name": "client_rejoin",
+   "kind": "client",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "rejoin",
+    "gameID": "aAb3dEf7H9",
+    "lastTurn": 17,
+    "token": "11111111-1111-4111-8111-111111111111",
+    "gitCommit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059"
+   },
+   "hex": "05010a61416233644566374839112431313131313131312d313131312d343131312d383131312d3131313131313131313131312835353933626666643238626562336238616636653561383463346234353636633634626666303539"
+  },
+  {
+   "name": "intent_spawn",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "spawn",
+     "tile": 12345
+    }
+   },
+   "hex": "0302b960"
+  },
+  {
+   "name": "intent_attack",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "attack",
+     "targetID": "Xy9Kw2Pq",
+     "troops": 250.25
+    }
+   },
+   "hex": "030000020000000000486f40"
+  },
+  {
+   "name": "intent_attack_nulls",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "attack",
+     "targetID": null,
+     "troops": null
+    }
+   },
+   "hex": "030003"
+  },
+  {
+   "name": "intent_boat",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "boat",
+     "troops": 100.5,
+     "dst": 987654
+    }
+   },
+   "hex": "0304000000000020594086a43c"
+  },
+  {
+   "name": "intent_cancel_attack",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "cancel_attack",
+     "attackID": "atk-1"
+    }
+   },
+   "hex": "03010561746b2d31"
+  },
+  {
+   "name": "intent_cancel_boat",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "cancel_boat",
+     "unitID": 55
+    }
+   },
+   "hex": "030537"
+  },
+  {
+   "name": "intent_alliance_request",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "allianceRequest",
+     "recipient": "Xy9Kw2Pq"
+    }
+   },
+   "hex": "030602"
+  },
+  {
+   "name": "intent_alliance_reject",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "allianceReject",
+     "requestor": "M7nB4vC8"
+    }
+   },
+   "hex": "030703"
+  },
+  {
+   "name": "intent_break_alliance",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "breakAlliance",
+     "recipient": "Xy9Kw2Pq"
+    }
+   },
+   "hex": "030802"
+  },
+  {
+   "name": "intent_alliance_extension",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "allianceExtension",
+     "recipient": "Xy9Kw2Pq"
+    }
+   },
+   "hex": "031302"
+  },
+  {
+   "name": "intent_target_player",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "targetPlayer",
+     "target": "M7nB4vC8"
+    }
+   },
+   "hex": "030903"
+  },
+  {
+   "name": "intent_emoji_player",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "emoji",
+     "recipient": "Xy9Kw2Pq",
+     "emoji": 59
+    }
+   },
+   "hex": "030a00023b"
+  },
+  {
+   "name": "intent_emoji_all",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "emoji",
+     "recipient": "AllPlayers",
+     "emoji": 0
+    }
+   },
+   "hex": "030a0100"
+  },
+  {
+   "name": "intent_donate_gold",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "donate_gold",
+     "recipient": "Xy9Kw2Pq",
+     "gold": 1000
+    }
+   },
+   "hex": "030b00020000000000408f40"
+  },
+  {
+   "name": "intent_donate_troops_null",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "donate_troops",
+     "recipient": "Xy9Kw2Pq",
+     "troops": null
+    }
+   },
+   "hex": "030c0102"
+  },
+  {
+   "name": "intent_build_unit",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "build_unit",
+     "unit": "SAM Launcher",
+     "tile": 31337,
+     "rocketDirectionUp": true,
+     "amount": 5,
+     "allowBetrayal": false
+    }
+   },
+   "hex": "030d0f0ae9f40105"
+  },
+  {
+   "name": "intent_build_unit_min",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "build_unit",
+     "unit": "Atom Bomb",
+     "tile": 1
+    }
+   },
+   "hex": "030d000501"
+  },
+  {
+   "name": "intent_upgrade",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "upgrade_structure",
+     "unit": "City",
+     "unitId": 9,
+     "amount": 50
+    }
+   },
+   "hex": "030e010b0932"
+  },
+  {
+   "name": "intent_embargo_start",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "embargo",
+     "targetID": "Xy9Kw2Pq",
+     "action": "start"
+    }
+   },
+   "hex": "030f0200"
+  },
+  {
+   "name": "intent_embargo_stop",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "embargo",
+     "targetID": "Xy9Kw2Pq",
+     "action": "stop"
+    }
+   },
+   "hex": "030f0201"
+  },
+  {
+   "name": "intent_embargo_all",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "embargo_all",
+     "action": "stop"
+    }
+   },
+   "hex": "031001"
+  },
+  {
+   "name": "intent_move_warship",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "move_warship",
+     "unitIds": [
+      -3,
+      0,
+      42
+     ],
+     "tile": 6060
+    }
+   },
+   "hex": "031103050054ac2f"
+  },
+  {
+   "name": "intent_quick_chat",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "quick_chat",
+     "recipient": "Xy9Kw2Pq",
+     "quickChatKey": "help.troops",
+     "target": "M7nB4vC8"
+    }
+   },
+   "hex": "031201020003"
+  },
+  {
+   "name": "intent_quick_chat_min",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "quick_chat",
+     "recipient": "Xy9Kw2Pq",
+     "quickChatKey": "attack.mirv"
+    }
+   },
+   "hex": "031200020d"
+  },
+  {
+   "name": "intent_delete_unit",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "delete_unit",
+     "unitId": 123
+    }
+   },
+   "hex": "03147b"
+  },
+  {
+   "name": "intent_kick_client",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "kick_player",
+     "targetClientID": "Xy9Kw2Pq"
+    }
+   },
+   "hex": "03150102"
+  },
+  {
+   "name": "intent_kick_public",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "kick_player",
+     "targetPublicID": "M7nB4vC8"
+    }
+   },
+   "hex": "03150203"
+  },
+  {
+   "name": "intent_kick_none",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "kick_player"
+    }
+   },
+   "hex": "031500"
+  },
+  {
+   "name": "intent_toggle_pause_true",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "toggle_pause",
+     "paused": true
+    }
+   },
+   "hex": "031603"
+  },
+  {
+   "name": "intent_toggle_pause_false",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "toggle_pause",
+     "paused": false
+    }
+   },
+   "hex": "031601"
+  },
+  {
+   "name": "intent_update_config",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "update_game_config",
+     "config": {
+      "maxPlayers": 50,
+      "gameMap": "Asia",
+      "nations": 12
+     }
+    }
+   },
+   "hex": "03172f7b226d6178506c6179657273223a35302c2267616d654d6170223a2241736961222c226e6174696f6e73223a31327d"
+  },
+  {
+   "name": "intent_toggle_start_timer",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "toggle_game_start_timer"
+    }
+   },
+   "hex": "0318"
+  },
+  {
+   "name": "intent_set_scenario_null",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "set_lobby_scenario",
+     "scenario": null
+    }
+   },
+   "hex": "031901"
+  },
+  {
+   "name": "intent_set_scenario",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "set_lobby_scenario",
+     "scenario": {
+      "id": "aScEnArIo1",
+      "version": 3,
+      "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "nations": [
+       "Ab3dEf7H",
+       "Xy9Kw2Pq"
+      ]
+     }
+    }
+   },
+   "hex": "0319000a615363456e4172496f3103403031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656602084162336445663748085879394b77325071"
+  },
+  {
+   "name": "intent_set_map_null",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "set_lobby_map",
+     "customMap": null
+    }
+   },
+   "hex": "031b01"
+  },
+  {
+   "name": "intent_set_map",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "set_lobby_map",
+     "customMap": {
+      "id": "aScEnArIo1",
+      "version": 3,
+      "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "nationCount": 7
+     }
+    }
+   },
+   "hex": "031b000a615363456e4172496f3103403031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656607"
+  },
+  {
+   "name": "intent_crowd_control",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "crowd_control",
+     "effect": "nuke_strike",
+     "seed": 4294967295,
+     "stop": false,
+     "durationSec": 180
+    }
+   },
+   "hex": "031a0510ffffffff0fb401"
+  },
+  {
+   "name": "intent_crowd_control_min",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "crowd_control",
+     "effect": "gift_gold",
+     "seed": 1
+    }
+   },
+   "hex": "031a000001"
+  },
+  {
+   "name": "intent_mark_disconnected",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "intent",
+    "intent": {
+     "type": "mark_disconnected",
+     "isDisconnected": true
+    }
+   },
+   "hex": "030301"
+  },
+  {
+   "name": "client_hash",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "hash",
+    "hash": 9876.54321,
+    "turnNumber": 42
+   },
+   "hex": "076ec0e787454ac3402a"
+  },
+  {
+   "name": "client_log",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "log",
+    "severity": "WARN",
+    "log": "aAb3dEf7H9"
+   },
+   "hex": "06020a61416233644566374839"
+  },
+  {
+   "name": "client_spectate",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "spectate",
+    "spectator": false
+   },
+   "hex": "0800"
+  },
+  {
+   "name": "client_report",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "report",
+    "reported": "Xy9Kw2Pq",
+    "reason": "griefing"
+   },
+   "hex": "09085879394b7732507103"
+  },
+  {
+   "name": "client_live_stats",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "live_stats",
+    "stats": {
+     "turn": 9,
+     "players": [
+      {
+       "clientID": "Ab3dEf7H",
+       "tilesOwned": 100,
+       "troops": 5000.5,
+       "gold": "12345678901234567890",
+       "isAlive": true,
+       "team": null,
+       "killedBy": null,
+       "deathPosition": null
+      },
+      {
+       "clientID": "ADMINBOT",
+       "tilesOwned": 0,
+       "troops": 0,
+       "gold": "0",
+       "isAlive": false,
+       "team": "Red",
+       "killedBy": "Xy9Kw2Pq",
+       "deathPosition": 3
+      }
+     ]
+    }
+   },
+   "hex": "0109020f0164000000008088b34014313233343536373839303132333435363738393000000841444d494e424f540000000000000000000130035265640203"
+  },
+  {
+   "name": "client_winner_player",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "winner",
+    "winner": [
+     "player",
+     "Ab3dEf7H",
+     "Xy9Kw2Pq"
+    ],
+    "allPlayersStats": {
+     "Ab3dEf7H": {
+      "attacks": [
+       {
+        "$bigint": "10"
+       },
+       {
+        "$bigint": "20"
+       }
+      ],
+      "betrayals": {
+       "$bigint": "1"
+      },
+      "killedBy": null,
+      "conquests": [
+       {
+        "$bigint": "5"
+       }
+      ],
+      "boats": {
+       "trade": [
+        {
+         "$bigint": "3"
+        }
+       ],
+       "trans": [
+        {
+         "$bigint": "1"
+        }
+       ]
+      },
+      "bombs": {
+       "abomb": [
+        {
+         "$bigint": "2"
+        }
+       ]
+      },
+      "gold": [
+       {
+        "$bigint": "1000"
+       }
+      ],
+      "units": {
+       "city": [
+        {
+         "$bigint": "4"
+        }
+       ],
+       "wshp": [
+        {
+         "$bigint": "1"
+        }
+       ]
+      },
+      "tiles": [
+       {
+        "$bigint": "999"
+       }
+      ],
+      "spawnTile": 4242,
+      "kills": [
+       {
+        "victim": "Xy9Kw2Pq",
+        "tick": {
+         "$bigint": "777"
+        }
+       }
+      ]
+     },
+     "Xy9Kw2Pq": {
+      "$absent": true
+     },
+     "M7nB4vC8": {
+      "killedBy": "Ab3dEf7H",
+      "deathPosition": 2,
+      "finalTiles": {
+       "$bigint": "123"
+      }
+     }
+    }
+   },
+   "hex": "00010008416233644566374801085879394b7732507103084162336445663748029b3f020214280201085879394b77325071920c010a020001060101020100010401d00f0200010803010201ce0f9221085879394b7732507100084d376e42347643380268000008416233644566374802f601"
+  },
+  {
+   "name": "client_winner_team",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "winner",
+    "winner": [
+     "team",
+     "Red Team",
+     "Ab3dEf7H"
+    ],
+    "allPlayersStats": {}
+   },
+   "hex": "00010108526564205465616d0108416233644566374800"
+  },
+  {
+   "name": "client_winner_nation",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "winner",
+    "winner": [
+     "nation",
+     "France"
+    ],
+    "allPlayersStats": {
+     "Ab3dEf7H": {
+      "gold": [
+       {
+        "$bigint": "1"
+       }
+      ]
+     }
+    }
+   },
+   "hex": "000102064672616e63650001084162336445663748020008000102"
+  },
+  {
+   "name": "client_winner_absent",
+   "kind": "client",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "winner",
+    "allPlayersStats": {}
+   },
+   "hex": "000000"
+  },
+  {
+   "name": "server_ping",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "ping"
+   },
+   "hex": "03"
+  },
+  {
+   "name": "server_pong",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "pong",
+    "sentAt": 300
+   },
+   "hex": "08ac02"
+  },
+  {
+   "name": "server_prestart",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "prestart",
+    "gameMap": "World",
+    "gameMapSize": "Compact"
+   },
+   "hex": "01910100"
+  },
+  {
+   "name": "server_prestart_custom",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "prestart",
+    "gameMap": "Custom",
+    "gameMapSize": "Normal"
+   },
+   "hex": "01990101"
+  },
+  {
+   "name": "server_start",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "start",
+    "turns": [
+     {
+      "turnNumber": 1,
+      "intents": [
+       {
+        "type": "spawn",
+        "tile": 12345,
+        "clientID": "Ab3dEf7H"
+       }
+      ]
+     }
+    ],
+    "gameStartInfo": {
+     "gameID": "aAb3dEf7H9",
+     "lobbyCreatedAt": 1700000000000,
+     "visibleAt": 1700000001000,
+     "listed": true,
+     "config": {
+      "gameMap": "Europe",
+      "difficulty": "Hard",
+      "donateGold": false,
+      "donateTroops": false,
+      "gameType": "Public",
+      "gameMode": "Free For All",
+      "gameMapSize": "Normal",
+      "nations": "default",
+      "bots": 10,
+      "infiniteGold": false,
+      "infiniteTroops": false,
+      "instantBuild": false,
+      "randomSpawn": false,
+      "rankedType": "1v1",
+      "doomsdayClock": {
+       "enabled": true,
+       "speed": "fast"
+      },
+      "overtime": {
+       "enabled": true,
+       "startMinutes": 30
+      },
+      "publicGameModifiers": {
+       "isCompact": true,
+       "startingGold": 5000,
+       "goldMultiplier": 1.5,
+       "isNukesDisabled": false
+      },
+      "disableNavMesh": true,
+      "disableAlliances": null,
+      "disableClanTags": false,
+      "liveStatsEnabled": true,
+      "anonymizeNames": false,
+      "nameReveals": [
+       "Ab3dEf7H"
+      ],
+      "nameRevealPublicIds": [
+       "pub123"
+      ],
+      "waterNukes": null,
+      "tutorial": false,
+      "maxPlayers": 100,
+      "allowedPublicIds": [
+       "pub999"
+      ],
+      "trusted": true,
+      "maxTimerValue": null,
+      "winThresholdTenths": 755,
+      "customAllianceDuration": 0,
+      "startDelay": null,
+      "spawnImmunityDuration": 100,
+      "disabledUnits": [
+       "City",
+       "Factory"
+      ],
+      "playerTeams": "Duos",
+      "goldMultiplier": null,
+      "startingGold": 250000,
+      "hostCheats": {
+       "infiniteGold": false,
+       "goldMultiplier": 2.5,
+       "startingGold": null
+      },
+      "crowdControl": true,
+      "pool": {
+       "id": "pool1",
+       "siblings": [
+        "aAb3dEf7H9",
+        "bCd4Ef7H9x"
+       ]
+      },
+      "customMap": {
+       "id": "aScEnArIo1",
+       "version": 3,
+       "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      "matchmade": true
+     },
+     "players": [
+      {
+       "clientID": "Ab3dEf7H",
+       "username": "Alice",
+       "clanTag": "ABC",
+       "isLobbyCreator": true,
+       "teamIndex": 2
+      },
+      {
+       "clientID": "Xy9Kw2Pq",
+       "username": "Bob99",
+       "clanTag": null,
+       "cosmetics": {
+        "flag": "country:de",
+        "pattern": {
+         "name": "stripes",
+         "patternData": "AAAA",
+         "colorPalette": {
+          "name": "pal",
+          "primaryColor": "#fff",
+          "secondaryColor": "#000"
+         }
+        },
+        "color": {
+         "color": "#ff0000"
+        },
+        "skin": {
+         "name": "skin1",
+         "url": "https://x/y.png"
+        },
+        "crown": {
+         "name": "crown1",
+         "url": "https://x/c.png"
+        },
+        "effects": {
+         "nukeTrail": {
+          "name": "trail1",
+          "effectType": "nukeTrail"
+         }
+        },
+        "verified": true
+       },
+       "friends": [
+        "Ab3dEf7H"
+       ],
+       "card": {
+        "background": "bg1",
+        "trackers": [
+         {
+          "stat": "wins",
+          "value": 42
+         },
+         {
+          "stat": "games_played"
+         }
+        ],
+        "publicId": "pub42"
+       }
+      },
+      {
+       "clientID": "M7nB4vC8",
+       "username": "PlayerThree",
+       "clanTag": "XYZ9"
+      }
+     ],
+     "tribes": [
+      {
+       "name": "Blue Tribe",
+       "extraKey": 123
+      }
+     ],
+     "scenario": {
+      "id": "aScEnArIo1",
+      "version": 3,
+      "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "assignments": [
+       {
+        "clientID": "Ab3dEf7H",
+        "nationID": "Xy9Kw2Pq"
+       }
+      ]
+     }
+    },
+    "lobbyCreatedAt": 1700000000000,
+    "myClientID": "Ab3dEf7H",
+    "groupToken": "grp-token-1"
+   },
+   "hex": "0203010001010200084162336445663748b9601f0a6141623364456637483980d095ffbc31e8d795ffbc313c5ef7f4d77d7f3102010000010702071e0343008827000000000000f83f01000a010841623364456637480106707562313233640106707562393939f3050064020b0f0190a10fd1000000000000044005706f6f6c31020a614162336445663748390a624364344566374839780a615363456e4172496f31034030313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656630313233343536373839616263646566032c08416233644566374805416c696365034142430253085879394b7732507105426f623939ff0a636f756e7472793a646501077374726970657304414141410370616c04236666660423303030072366663030303005736b696e310f68747470733a2f2f782f792e706e670663726f776e310f68747470733a2f2f782f632e706e6701096e756b65547261696c06747261696c31010108416233644566374809036267310201002a000105707562343200084d376e42347643380b506c6179657254687265650458595a3901247b226e616d65223a22426c7565205472696265222c2265787472614b6579223a3132337d0a615363456e4172496f3103403031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656601084162336445663748085879394b7732507180d095ffbc310841623364456637480b6772702d746f6b656e2d31"
+  },
+  {
+   "name": "server_start_min_config",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "start",
+    "turns": [],
+    "gameStartInfo": {
+     "gameID": "aAb3dEf7H9",
+     "lobbyCreatedAt": 1,
+     "config": {
+      "gameMap": "World",
+      "difficulty": "Medium",
+      "donateGold": false,
+      "donateTroops": false,
+      "gameType": "Private",
+      "gameMode": "Free For All",
+      "gameMapSize": "Normal",
+      "nations": 100,
+      "bots": 10,
+      "infiniteGold": false,
+      "infiniteTroops": false,
+      "instantBuild": false,
+      "randomSpawn": false
+     },
+     "players": [
+      {
+       "clientID": "Ab3dEf7H",
+       "username": "Alice",
+       "clanTag": null
+      }
+     ]
+    },
+    "lobbyCreatedAt": 1
+   },
+   "hex": "020000000a61416233644566374839010000000000000091010102000100640a010108416233644566374805416c69636501"
+  },
+  {
+   "name": "server_turn",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "turn",
+    "turn": {
+     "turnNumber": 2,
+     "hash": null,
+     "intents": [
+      {
+       "type": "attack",
+       "targetID": "Xy9Kw2Pq",
+       "troops": 500.5,
+       "clientID": "Xy9Kw2Pq"
+      },
+      {
+       "type": "boat",
+       "troops": 100,
+       "dst": 999,
+       "clientID": "ADMINBOT"
+      },
+      {
+       "type": "build_unit",
+       "unit": "City",
+       "tile": 77,
+       "amount": 3,
+       "clientID": "M7nB4vC8"
+      }
+     ]
+    }
+   },
+   "hex": "00030203000200020000000000487f4004000841444d494e424f540000000000005940e7070d03040b4d03"
+  },
+  {
+   "name": "server_turn_hash",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "turn",
+    "turn": {
+     "turnNumber": 3,
+     "hash": 12345.6789,
+     "intents": []
+    }
+   },
+   "hex": "00010300a1f831e6d61cc840"
+  },
+  {
+   "name": "server_desync",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "desync",
+    "turn": 8,
+    "correctHash": null,
+    "clientsWithCorrectHash": 2,
+    "totalActiveClients": 3,
+    "yourHash": 1.25
+   },
+   "hex": "0403080203000000000000f43f"
+  },
+  {
+   "name": "server_desync_float",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "desync",
+    "turn": 8,
+    "correctHash": 999.5,
+    "clientsWithCorrectHash": 3,
+    "totalActiveClients": 3
+   },
+   "hex": "04000800000000003c8f400303"
+  },
+  {
+   "name": "server_error_version",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "error",
+    "error": "version_mismatch",
+    "message": "refresh please",
+    "gitCommit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059"
+   },
+   "hex": "05031076657273696f6e5f6d69736d617463680e7265667265736820706c656173652835353933626666643238626562336238616636653561383463346234353636633634626666303539"
+  },
+  {
+   "name": "server_error_min",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "error",
+    "error": "banned"
+   },
+   "hex": "05000662616e6e6564"
+  },
+  {
+   "name": "server_lobby_info",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "lobby_info",
+    "lobby": {
+     "gameID": "aAb3dEf7H9",
+     "serverTime": 1700000002000,
+     "startsAt": 1700000060000,
+     "publicGameType": "ffa",
+     "listed": false,
+     "autoStartAt": 1700000120000,
+     "label": "Friday Night FFA",
+     "accent": "gold",
+     "featured": true,
+     "queued": true,
+     "boostedBy": "Xy9Kw2Pq",
+     "scenario": {
+      "id": "aScEnArIo1",
+      "version": 3,
+      "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+     },
+     "lobbyCreatorClientID": "Ab3dEf7H",
+     "gameConfig": {
+      "gameMap": "Europe",
+      "difficulty": "Hard",
+      "donateGold": false,
+      "donateTroops": false,
+      "gameType": "Public",
+      "gameMode": "Free For All",
+      "gameMapSize": "Normal",
+      "nations": "default",
+      "bots": 10,
+      "infiniteGold": false,
+      "infiniteTroops": false,
+      "instantBuild": false,
+      "randomSpawn": false,
+      "rankedType": "1v1",
+      "doomsdayClock": {
+       "enabled": true,
+       "speed": "fast"
+      },
+      "overtime": {
+       "enabled": true,
+       "startMinutes": 30
+      },
+      "publicGameModifiers": {
+       "isCompact": true,
+       "startingGold": 5000,
+       "goldMultiplier": 1.5,
+       "isNukesDisabled": false
+      },
+      "disableNavMesh": true,
+      "disableAlliances": null,
+      "disableClanTags": false,
+      "liveStatsEnabled": true,
+      "anonymizeNames": false,
+      "nameReveals": [
+       "Ab3dEf7H"
+      ],
+      "nameRevealPublicIds": [
+       "pub123"
+      ],
+      "waterNukes": null,
+      "tutorial": false,
+      "maxPlayers": 100,
+      "allowedPublicIds": [
+       "pub999"
+      ],
+      "trusted": true,
+      "maxTimerValue": null,
+      "winThresholdTenths": 755,
+      "customAllianceDuration": 0,
+      "startDelay": null,
+      "spawnImmunityDuration": 100,
+      "disabledUnits": [
+       "City",
+       "Factory"
+      ],
+      "playerTeams": "Duos",
+      "goldMultiplier": null,
+      "startingGold": 250000,
+      "hostCheats": {
+       "infiniteGold": false,
+       "goldMultiplier": 2.5,
+       "startingGold": null
+      },
+      "crowdControl": true,
+      "pool": {
+       "id": "pool1",
+       "siblings": [
+        "aAb3dEf7H9",
+        "bCd4Ef7H9x"
+       ]
+      },
+      "customMap": {
+       "id": "aScEnArIo1",
+       "version": 3,
+       "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      "matchmade": true
+     },
+     "clients": [
+      {
+       "clientID": "Ab3dEf7H",
+       "username": "Alice",
+       "clanTag": null,
+       "verified": true,
+       "spectator": false,
+       "teamIndex": 1,
+       "levelBadge": 12345,
+       "cardBackground": "bg_gold"
+      },
+      {
+       "clientID": "Xy9Kw2Pq",
+       "username": "Bob99",
+       "clanTag": "ABC"
+      }
+     ]
+    },
+    "myClientID": "Ab3dEf7H",
+    "myFriends": [
+     "Xy9Kw2Pq",
+     "M7nB4vC8"
+    ],
+    "groupToken": "grp-token-1",
+    "clanOverflowBlocked": true
+   },
+   "hex": "060fbfff0a6141623364456637483902ef08416233644566374805416c69636501b9600762675f676f6c6400085879394b7732507105426f62393903414243084162336445663748e0a499ffbc31d0df95ffbc313c5ef7f4d77d7f3102010000010702071e0343008827000000000000f83f01000a010841623364456637480106707562313233640106707562393939f3050064020b0f0190a10fd1000000000000044005706f6f6c31020a614162336445663748390a624364344566374839780a615363456e4172496f3103403031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656600c0f99cffbc3110467269646179204e696768742046464100085879394b773250710a615363456e4172496f3103403031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656608416233644566374802085879394b77325071084d376e42347643380b6772702d746f6b656e2d31"
+  },
+  {
+   "name": "server_lobby_info_min",
+   "kind": "server",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "lobby_info",
+    "lobby": {
+     "gameID": "aAb3dEf7H9",
+     "serverTime": 1
+    },
+    "myClientID": "Ab3dEf7H"
+   },
+   "hex": "060000000a6141623364456637483901084162336445663748"
+  },
+  {
+   "name": "server_new_lobby",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "new_lobby",
+    "gameID": "bCd4Ef7H9x"
+   },
+   "hex": "070a62436434456637483978"
+  },
+  {
+   "name": "server_redirect",
+   "kind": "server",
+   "ctxPlayers": [
+    "Ab3dEf7H",
+    "Xy9Kw2Pq",
+    "M7nB4vC8"
+   ],
+   "msg": {
+    "type": "redirect",
+    "gameID": "bCd4Ef7H9x"
+   },
+   "hex": "090a62436434456637483978"
+  },
+  {
+   "name": "lobby_full",
+   "kind": "lobby",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "full",
+    "serverTime": 1700000003000,
+    "gitCommit": "5593bffd28beb3b8af6e5a84c4b4566c64bff059",
+    "active": false,
+    "games": {
+     "ffa": [
+      {
+       "gameID": "aAb3dEf7H9",
+       "numClients": 57,
+       "startsAt": 1700000060000,
+       "gameConfig": {
+        "gameMap": "Europe",
+        "difficulty": "Hard",
+        "donateGold": false,
+        "donateTroops": false,
+        "gameType": "Public",
+        "gameMode": "Free For All",
+        "gameMapSize": "Normal",
+        "nations": "default",
+        "bots": 10,
+        "infiniteGold": false,
+        "infiniteTroops": false,
+        "instantBuild": false,
+        "randomSpawn": false,
+        "rankedType": "1v1",
+        "doomsdayClock": {
+         "enabled": true,
+         "speed": "fast"
+        },
+        "overtime": {
+         "enabled": true,
+         "startMinutes": 30
+        },
+        "publicGameModifiers": {
+         "isCompact": true,
+         "startingGold": 5000,
+         "goldMultiplier": 1.5,
+         "isNukesDisabled": false
+        },
+        "disableNavMesh": true,
+        "disableAlliances": null,
+        "disableClanTags": false,
+        "liveStatsEnabled": true,
+        "anonymizeNames": false,
+        "nameReveals": [
+         "Ab3dEf7H"
+        ],
+        "nameRevealPublicIds": [
+         "pub123"
+        ],
+        "waterNukes": null,
+        "tutorial": false,
+        "maxPlayers": 100,
+        "allowedPublicIds": [
+         "pub999"
+        ],
+        "trusted": true,
+        "maxTimerValue": null,
+        "winThresholdTenths": 755,
+        "customAllianceDuration": 0,
+        "startDelay": null,
+        "spawnImmunityDuration": 100,
+        "disabledUnits": [
+         "City",
+         "Factory"
+        ],
+        "playerTeams": "Duos",
+        "goldMultiplier": null,
+        "startingGold": 250000,
+        "hostCheats": {
+         "infiniteGold": false,
+         "goldMultiplier": 2.5,
+         "startingGold": null
+        },
+        "crowdControl": true,
+        "pool": {
+         "id": "pool1",
+         "siblings": [
+          "aAb3dEf7H9",
+          "bCd4Ef7H9x"
+         ]
+        },
+        "customMap": {
+         "id": "aScEnArIo1",
+         "version": 3,
+         "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "matchmade": true
+       },
+       "publicGameType": "ffa"
+      }
+     ],
+     "hosted": [
+      {
+       "gameID": "bCd4Ef7H9x",
+       "numClients": 3,
+       "publicGameType": "hosted",
+       "label": "Custom Fun",
+       "accent": "blue",
+       "featured": false,
+       "autoStartAt": 1700000999000,
+       "custom": true,
+       "boosted": true,
+       "scenario": {
+        "id": "aScEnArIo1",
+        "version": 3,
+        "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+       }
+      }
+     ]
+    }
+   },
+   "hex": "0003b8e795ffbc3102000103000a6141623364456637483939e0a499ffbc313c5ef7f4d77d7f3102010000010702071e0343008827000000000000f83f01000a010841623364456637480106707562313233640106707562393939f3050064020b0f0190a10fd1000000000000044005706f6f6c31020a614162336445663748390a624364344566374839780a615363456e4172496f31034030313233343536373839616263646566303132333435363738396162636465663031323334353637383961626364656630313233343536373839616263646566000301dc0f0a6243643445663748397803030a437573746f6d2046756e01d8ccd2ffbc310a615363456e4172496f310340303132333435363738396162636465663031323334353637383961626364656630313233343536373839616263646566303132333435363738396162636465662835353933626666643238626562336238616636653561383463346234353636633634626666303539"
+  },
+  {
+   "name": "lobby_full_min",
+   "kind": "lobby",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "full",
+    "serverTime": 1,
+    "games": {}
+   },
+   "hex": "00000100"
+  },
+  {
+   "name": "lobby_counts",
+   "kind": "lobby",
+   "ctxPlayers": null,
+   "msg": {
+    "type": "counts",
+    "serverTime": 1700000004000,
+    "counts": {
+     "aAb3dEf7H9": 12,
+     "bCd4Ef7H9x": 0
+    }
+   },
+   "hex": "01a0ef95ffbc31020a614162336445663748390c0a6243643445663748397800"
+  }
+ ]
+}

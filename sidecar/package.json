@@ -1,0 +1,1 @@
+{"name":"openfront-sidecar","private":true,"type":"module","dependencies":{"zod":"4.6.7"},"devDependencies":{"esbuild":"0.25.12","tsx":"4.22.4","typescript":"5.9.3"}}

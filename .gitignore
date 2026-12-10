@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+tmp/
+sidecar/node_modules/
+sidecar/dist/
+sidecar/resources/
+tools/vecgen/node_modules/
+tools/vecgen/resources/tribeNameThemes.json
+.cache/
+*.log

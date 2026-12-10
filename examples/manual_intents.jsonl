@@ -1,0 +1,3 @@
+{"type":"spawn","tile":12345}
+{"type":"attack","targetID":null,"troops":1000.0}
+{"intent":{"type":"build_unit","unit":"City","tile":23456}}

@@ -1,0 +1,16 @@
+{
+  "gameMap": "World",
+  "difficulty": "Medium",
+  "donateGold": false,
+  "donateTroops": false,
+  "gameType": "Private",
+  "gameMode": "Free For All",
+  "gameMapSize": "Normal",
+  "nations": 50,
+  "bots": 100,
+  "infiniteGold": false,
+  "infiniteTroops": false,
+  "instantBuild": false,
+  "randomSpawn": false,
+  "maxPlayers": 20
+}
