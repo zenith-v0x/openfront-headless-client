@@ -71,7 +71,9 @@ Layout:
   `player_profile`, `human_stats`, `tile_owners`, `spawn_candidates`,
   `best_transport_spawn`, `map_info`.
 - `src/openfront_client/strategy.py` — `AggressiveBot` (default), `PassiveBot`,
-  `BlindBot`, `ManualStrategy` (stdin JSON intents). Pluggable `decide(State)`.
+  `TempoBot` (`--strategy tempo`, an original posture + weighted-scoring
+  heuristic described below), `BlindBot`, `ManualStrategy` (stdin JSON
+  intents). Pluggable `decide(State)`.
   The sibling `openfront_ai_model` repo adds `--strategy onnx-ai` (djmango
   ppo_v11 ONNX policy) via a lazy import here, a `State.rl_obs` snapshot from
   the sidecar's `rl_obs` query, and `--model-path/--model-id` CLI flags.
@@ -262,10 +264,47 @@ refused, `4` transport/server refused, `130` Ctrl-C.
 Manual strategy: `--strategy manual`, then feed JSON intent lines on stdin
 (e.g. `{"type":"spawn","tile":12345}` or `{"intent":{...}}`).
 
+### Tempo strategy (`--strategy tempo`)
+
+`TempoBot` is this client's own conventional heuristic brain — the
+programmed alternative to the ML `onnx-ai` policy. Design, in brief:
+
+- **Posture state machine** (`claim` / `stockpile` / `press` / `brace` /
+  `finish`), chosen from territory share, troop density, land-loss trend
+  over ~300 ticks, strongest border neighbor pressure and free-land
+  contact. Switches are rate-limited (240-tick dwell) except entering
+  `brace`, which fires immediately when outmatched or losing land.
+- **Reserve model:** each posture holds back a base fraction of troops
+  (0.18–0.78 by posture), plus a surcharge that grows with border-neighbor
+  pressure and a smaller one while land is being lost. Attacks spend only
+  troops above that reserve and below the posture's send fraction.
+- **Target scoring:** border enemies are ranked by a weighted sum of
+  relative strength, economic lure (log gold ratio), frontier contact
+  share, spawn-to-spawn reach, territory prize, a risk term for chunks
+  smaller than the enemy army, and a bonus for nearly undefended foes.
+  Neutral land competes with the best player target on the same scale
+  shape. Per-posture score floors and foe-strength caps gate the attack.
+- **Build scoring:** buildables from `player_buildables` (anchored at our
+  spawn tile by the runner) are ranked by intrinsic value × saturation
+  (1/(1+0.55·count)) × cost term × posture multiplier, with a first-copy
+  bonus for the first city/factory and territory-scaled caps per type.
+  Deep cash triggers bulk upgrades instead.
+- **Hooks:** `brace` recalls the largest detached attack and stops new
+  ones; `press`/`finish` may fire one Atom Bomb at the strongest enemy's
+  spawn when a silo exists and a large gold buffer remains; warships hunt
+  the weakest enemy, boats land only when land-closed or finishing; a
+  pact is offered to the strongest border neighbor when it could hurt us.
+
+Numbers are documented at each site in `strategy.py` with the reasoning
+behind them. Tests: `tests/test_tempo.py` (posture transitions, build and
+target ranking, reserve math) and opt-in `tests/test_tempo_smoke.py`
+(`OPENFRONT_TEMPO_SMOKE=1`: 1200 real sidecar ticks on Onion, asserting
+tiles/troops grow well past the spawn footprint).
+
 ## Tests
 
 ```powershell
-python -m pytest tests -q     # 108 passed, 1 skipped at time of writing (see below)
+python -m pytest tests -q     # 128 passed, 2 skipped at time of writing (see below)
 ./scripts/gen_vectors.ps1     # regenerate the 71 golden vectors from real TS schemas
 ```
 
@@ -281,6 +320,10 @@ python -m pytest tests -q     # 108 passed, 1 skipped at time of writing (see be
 - `tests/test_discovery_strategy.py` — cluster pick (open > draining > never
   fenced), letter routing, reconnect backoff schedule, strategy spawn/attack/
   build decisions.
+- `tests/test_tempo.py` — TempoBot posture transitions (claim/stockpile/press/
+  brace/finish, dwell, land-anchor trend), build-priority and attack-target
+  ranking under constructed scenarios, reserve math. `test_tempo_smoke.py` is an
+  opt-in (`OPENFRONT_TEMPO_SMOKE=1`) 1200-tick real-sidecar run.
 - `tests/test_integration_mock.py` — half-integration against a Node mock
   server using the **real** TS schemas (join → lobby_info → start → turns →
   stamped spawn echo); cfsolve provider mocked with a fake binary. Skips

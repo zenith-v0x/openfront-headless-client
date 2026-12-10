@@ -25,6 +25,7 @@ class HeadlessPlayer:
         self.dead = False
         self._spawn_candidates = []
         self._map_width = 0
+        self._map_height = 0
         self._border_owners: dict = {}
         self._buildables = []
         self._last_border_tick = -10**9
@@ -42,6 +43,7 @@ class HeadlessPlayer:
         try:
             info = await self.bridge.query("map_info")
             self._map_width = int(info["width"])
+            self._map_height = int(info["height"])
             cand = await self.bridge.query("spawn_candidates", limit=1200)
             self._spawn_candidates = cand.get("candidates") or []
             log.info("engine ready: map %sx%s land=%s spawn_candidates=%d",
@@ -61,10 +63,27 @@ class HeadlessPlayer:
             tiles = bt.get("borderTiles") or []
             stride = max(1, len(tiles) // 512)
             sample = tiles[::stride][:512]
-            owners = await self.bridge.query("tile_owners", tiles=sample)
+            # playerBorderTiles are OUR owned border tiles; the actionable
+            # frontier is their unowned/enemy neighbors. Count neighbor
+            # owners (None key = terra nullius), not the border tiles
+            # themselves (which are always ours).
+            w, h = self._map_width, self._map_height
+            if not w:
+                return
+            neighbors: list[int] = []
+            seen: set[int] = set()
+            for t in sample:
+                x, y = t % w, t // w
+                for n in ([t - 1] if x > 0 else []) + ([t + 1] if x < w - 1 else []) \
+                        + ([t - w] if y > 0 else []) + ([t + w] if y < h - 1 else []):
+                    if n not in seen:
+                        seen.add(n)
+                        neighbors.append(n)
+            owners = await self.bridge.query("tile_owners", tiles=neighbors[:4096])
             counts: dict = {}
             for o in owners:
-                counts[o.get("ownerClientID")] = counts.get(o.get("ownerClientID"), 0) + 1
+                k = o.get("ownerClientID")
+                counts[k] = counts.get(k, 0) + 1
             if counts:
                 self._border_owners = counts
         except Exception as e:
@@ -79,9 +98,19 @@ class HeadlessPlayer:
         cid = self.transport.my_client_id
         if not cid:
             return
+        # playerBuildables only reports canBuild tiles relative to a cursor
+        # tile; without x/y every entry is canBuild=false. Anchor the probe
+        # at our own spawn tile so strategies get real build options.
+        kw = {}
+        if self._map_width:
+            for p in (self.summary or {}).get("players") or []:
+                if p.get("clientID") == cid and isinstance(p.get("spawnTile"), int):
+                    kw = {"x": p["spawnTile"] % self._map_width,
+                          "y": p["spawnTile"] // self._map_width}
+                    break
         try:
             self._buildables = await self.bridge.query(
-                "player_buildables", playerID=self._own_player_id(), clientID=cid) or []
+                "player_buildables", playerID=self._own_player_id(), clientID=cid, **kw) or []
         except Exception as e:
             log.debug("buildables query failed: %s", e)
 
