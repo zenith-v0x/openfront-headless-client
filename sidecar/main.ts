@@ -5,7 +5,7 @@
 // Python -> {cmd:"init", id, gameStartInfo, clientID, repoDir, cacheDir, cdnBase?}
 //          {cmd:"turn", turn}            (execute one tick, reply update)
 //          {cmd:"query", id, kind, ...}  (player_actions/buildables/border/profile/
-//                                         human_stats/spawn_candidates/map_info/best_transport_spawn)
+//                                         human_stats/spawn_candidates/map_info/best_transport_spawn/rl_obs)
 //          {cmd:"selfplay", ...}         (optional: local singleplayer tick with synthetic intents)
 // Sidecar -> {type:"initialized"|"init_error"|"update"|"query_result"|"error", ...}
 //
@@ -217,6 +217,186 @@ function handleTurn(msg: any) {
   } catch (e: any) { errLine(e); }
 }
 
+// --- rl_obs: exact observation snapshot for the openfront-ai ONNX policy ---
+// Mirrors djmango/openfront-ai rust/engine/src/obs.rs entities()/legality()
+// (itself a port of their fork's webbot obsCore.ts) so openfront_ai.obs can
+// featurize against the live TS engine with the training-time layout.
+// Grids ship as base64: packed u16 tile state (owner/fallout/defense bits,
+// GameMapImpl.tileStateBuffer) + raw terrain bytes, full map resolution.
+const RL_STRUCTURES = ["City", "Port", "Defense Post", "Missile Silo", "SAM Launcher", "Factory"];
+const RL_LAUNCHABLE = ["Atom Bomb", "Hydrogen Bomb", "MIRV"];
+
+function rlGoldGte(g: any, agent: any, unitType: string): boolean {
+  try {
+    const cost = g.unitInfo(unitType).cost(g, agent);
+    const gold = agent.gold();
+    return BigInt(gold) >= BigInt(cost);
+  } catch { return false; }
+}
+
+function rlObs(): any {
+  const g: any = (runner as any).game;
+  const map = g.map();
+  const width = map.width(), height = map.height();
+  const all = g.allPlayers();
+  const agent = ownClientID ? playerByClientID(ownClientID) : null;
+  const cfg = g.config();
+  const safe = <T,>(fn: () => T, dflt: T): T => { try { return fn(); } catch { return dflt; } };
+
+  const players = all.map((p: any) => {
+    const aliveP = safe(() => p.isAlive(), false);
+    const relations = safe(() => all.filter((o: any) => o !== p)
+      .map((o: any) => [o.smallID(), p.relation(o)] as [number, number])
+      .filter(([, v]) => v !== 0), [] as [number, number][]);
+    return {
+      id: p.smallID(), pid: p.id(), type: p.type(),
+      troops: safe(() => p.troops(), 0),
+      gold: safe(() => p.gold().toString(), "0"),
+      tiles: safe(() => p.numTilesOwned(), 0),
+      alive: aliveP,
+      traitor: safe(() => p.isTraitor(), false),
+      embargoes: safe(() => (p.getEmbargoes?.() ?? []).map((e: any) => e.target().smallID()), [] as number[]),
+      relations,
+      reqsIn: safe(() => p.incomingAllianceRequests().map((r: any) => r.requestor().smallID()), [] as number[]),
+      reqsOut: safe(() => p.outgoingAllianceRequests().map((r: any) => r.recipient().smallID()), [] as number[]),
+      targets: safe(() => p.targets().map((t: any) => t.smallID()), [] as number[]),
+      troopIncome: aliveP ? safe(() => cfg.troopIncreaseRate?.(p) ?? 0, 0) : 0,
+      goldIncome: aliveP ? safe(() => String(cfg.goldAdditionRate?.(p) ?? 0), "0") : "0",
+      team: safe(() => p.team() ?? null, null),
+      doomsday: false, doomsdayTicks: 0,
+    };
+  });
+
+  const alliances: any[] = [];
+  const seen = new Set<string>();
+  for (const p of all) {
+    if (!safe(() => p.isAlive(), false)) continue;
+    for (const al of safe(() => p.alliances(), [])) {
+      const x = al.requestor().smallID(), y = al.recipient().smallID();
+      const key = x < y ? `${x}:${y}` : `${y}:${x}`;
+      if (!seen.has(key)) { seen.add(key); alliances.push([x, y, al.expiresAt()]); }
+    }
+  }
+
+  const xy = (tile: number) => ({ x: map.x(tile), y: map.y(tile) });
+  const units: any[] = [];
+  for (const p of all) {
+    if (!safe(() => p.isAlive(), false)) continue;
+    for (const u of safe(() => p.units(), [])) {
+      const t = u.tile();
+      const tt = safe(() => u.targetTile(), undefined);
+      const hasHealth = safe(() => u.hasHealth?.() ?? false, false);
+      units.push({
+        uid: u.id(), type: u.type(), owner: p.smallID(),
+        x: map.x(t), y: map.y(t),
+        tx: tt != null ? safe(() => map.x(tt), null) : null,
+        ty: tt != null ? safe(() => map.y(tt), null) : null,
+        samLock: safe(() => u.targetedBySAM(), false),
+        level: safe(() => u.level(), 1),
+        health: hasHealth ? safe(() => u.health(), null) : null,
+        maxHealth: hasHealth ? safe(() => u.maxHealth(), null) : null,
+        constructing: safe(() => u.isUnderConstruction(), false),
+        cooldown: safe(() => u.isInCooldown(), false),
+        station: safe(() => u.hasTrainStation(), false),
+        troops: u.type() === UnitType.TransportShip ? Math.round(safe(() => u.troops(), 0)) : 0,
+      });
+      void xy;
+    }
+  }
+
+  const terraSmall = safe(() => g.terraNullius().smallID(), 0);
+  const attacks: any[] = [];
+  for (const p of all) {
+    if (!safe(() => p.isAlive(), false)) continue;
+    for (const a of safe(() => p.outgoingAttacks(), [])) {
+      const toSmall = safe(() => a.target()?.smallID?.() ?? 0, 0);
+      const src = safe(() => a.sourceTile(), null);
+      attacks.push({
+        aid: String(a.id()), from: p.smallID(),
+        to: toSmall === terraSmall ? 0 : toSmall,
+        troops: Math.round(safe(() => a.troops(), 0)),
+        retreating: safe(() => a.retreating(), false),
+        srcX: src != null ? map.x(src) : null,
+        srcY: src != null ? map.y(src) : null,
+      });
+    }
+  }
+
+  // legality (obs.rs legality())
+  let legalActions: any = {};
+  if (agent && safe(() => agent.isAlive(), false)) {
+    const gold = agent.gold();
+    const others = all.filter((p: any) => p.smallID() !== agent.smallID() && safe(() => p.isAlive(), false));
+    const buildable: string[] = [];
+    for (const t of [...RL_STRUCTURES, ...RL_LAUNCHABLE]) {
+      if (rlGoldGte(g, agent, t)) buildable.push(t);
+    }
+    const hasPort = safe(() => agent.units(UnitType.Port).some((u: any) => !u.isUnderConstruction()), false);
+    if (hasPort && rlGoldGte(g, agent, UnitType.Warship)) buildable.push(UnitType.Warship);
+    const borders: number[] = [...safe(() => agent.borderTiles(), new Set())];
+    const hasShore = borders.some((t: number) => safe(() => map.isShore(t), false));
+    const bordersNeutral = borders.some((t: number) => {
+      let found = false;
+      safe(() => map.forEachNeighbor(t, (n: number) => {
+        if (map.isLand(n) && !map.hasOwner(n)) found = true;
+      }), undefined);
+      return found;
+    });
+    const hasSilo = !safe(() => g.isSpawnImmunityActive(), false) &&
+      safe(() => agent.units(UnitType.MissileSilo).some((u: any) =>
+        !u.isUnderConstruction() && !u.isInCooldown()), false);
+    const ownUnits = safe(() => agent.units(), []);
+    const upgradable = ownUnits.filter((u: any) =>
+      safe(() => agent.canUpgradeUnit(u), false) && rlGoldGte(g, agent, u.type())).map((u: any) => u.id());
+    const deletable = safe(() => agent.canDeleteUnit(), false)
+      ? ownUnits.filter((u: any) => map.isLand(u.tile()) && map.ownerID(u.tile()) === agent.smallID()).map((u: any) => u.id())
+      : [];
+    legalActions = {
+      attackable: others.filter((p: any) => safe(() => agent.sharesBorderWith(p), false) && !safe(() => agent.isFriendly(p), false)).map((p: any) => p.smallID()),
+      allianceRequestable: others.filter((p: any) => safe(() => agent.canSendAllianceRequest(p), false)).map((p: any) => p.smallID()),
+      allianceRejectable: safe(() => agent.incomingAllianceRequests().map((r: any) => r.requestor().smallID()), []),
+      breakable: safe(() => agent.alliances().map((a: any) => (a.requestor() === agent ? a.recipient() : a.requestor()).smallID()), []),
+      targetable: others.filter((p: any) => safe(() => agent.canTarget(p), false)).map((p: any) => p.smallID()),
+      donatableGold: others.filter((p: any) => safe(() => agent.canDonateGold(p), false)).map((p: any) => p.smallID()),
+      donatableTroops: others.filter((p: any) => safe(() => agent.canDonateTroops(p), false)).map((p: any) => p.smallID()),
+      embargoable: others.filter((p: any) => !safe(() => agent.hasEmbargoAgainst(p), false)).map((p: any) => p.smallID()),
+      stopEmbargoable: safe(() => (agent.getEmbargoes?.() ?? []).map((e: any) => e.target().smallID()), []),
+      extendable: safe(() => agent.alliances()
+        .map((a: any) => (a.requestor() === agent ? a.recipient() : a.requestor()))
+        .filter((o: any) => safe(() => agent.allianceInfo(o)?.canExtend ?? false, false))
+        .map((o: any) => o.smallID()), []),
+      buildableTypes: buildable,
+      canBoat: safe(() => agent.unitCount(UnitType.TransportShip) < cfg.boatMaxNumber(), false) && hasShore,
+      canExpand: bordersNeutral,
+      hasSilo,
+      troops: safe(() => agent.troops(), 0),
+      gold: String(gold),
+      attacks: safe(() => agent.outgoingAttacks().map((a: any) => String(a.id())), []),
+      boats: ownUnits.filter((u: any) => u.type() === UnitType.TransportShip).map((u: any) => u.id()),
+      warships: ownUnits.filter((u: any) => u.type() === UnitType.Warship).map((u: any) => u.id()),
+      upgradable, deletable,
+    };
+  }
+
+  const stateBuf = map.tileStateBuffer();
+  const ownersB64 = Buffer.from(stateBuf.buffer, stateBuf.byteOffset, stateBuf.byteLength).toString("base64");
+  let terrainArr: Uint8Array = (map as any).terrain;
+  if (!(terrainArr instanceof Uint8Array) || terrainArr.length !== width * height) {
+    terrainArr = new Uint8Array(width * height);
+    for (let i = 0; i < width * height; i++) terrainArr[i] = map.terrainByte(i);
+  }
+  return {
+    tick: safe(() => g.ticks(), 0), width, height,
+    spawnPhase: safe(() => g.inSpawnPhase(), false),
+    me: agent ? agent.smallID() : -1,
+    alive: agent ? safe(() => agent.isAlive(), false) : false,
+    players, units, attacks, alliances,
+    doomsdayEnabled: false,
+    legal: { spawn: safe(() => g.inSpawnPhase(), false), actions: legalActions },
+    ownersB64, terrainB64: Buffer.from(terrainArr).toString("base64"),
+  };
+}
+
 function handleQuery(msg: any) {
   const id = msg.id;
   try {
@@ -293,6 +473,9 @@ function handleQuery(msg: any) {
       }
       case "state":
         result = { players: playersSummary(), own: ownSummary() };
+        break;
+      case "rl_obs":
+        result = rlObs();
         break;
       default:
         throw new Error(`unknown query kind ${msg.kind}`);

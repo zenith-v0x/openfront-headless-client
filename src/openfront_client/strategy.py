@@ -29,6 +29,10 @@ class State:
     winner: dict | None = None
     in_spawn_phase: bool = False
     spawned: bool = False
+    # Full sidecar `rl_obs` snapshot (exact tile grids + entities + legality)
+    # for observation-hungry strategies (openfront-ai ONNX policy). None unless
+    # the strategy sets wants_rl_obs and the runner queried it this tick.
+    rl_obs: dict | None = None
 
 
 class Strategy(Protocol):
@@ -303,7 +307,7 @@ class ManualStrategy:
         return out
 
 
-def make_strategy(name: str, seed: int = 0, spawn_tile=None):
+def make_strategy(name: str, seed: int = 0, spawn_tile=None, **kwargs):
     if name == "aggressive":
         return AggressiveBot(seed=seed)
     if name == "passive":
@@ -312,4 +316,14 @@ def make_strategy(name: str, seed: int = 0, spawn_tile=None):
         return BlindBot(spawn_tile=spawn_tile, seed=seed)
     if name == "manual":
         return ManualStrategy()
+    if name == "onnx-ai":
+        # Optional sibling package (openfront_ai_model repo); core client
+        # works without it, same opt-in pattern as cfsolve/curl/browser.
+        try:
+            from openfront_ai import ONNXPolicyStrategy
+        except ImportError as e:
+            raise ValueError(
+                "strategy 'onnx-ai' needs the openfront_ai package: "
+                "pip install -e ../openfront_ai_model (see its README)") from e
+        return ONNXPolicyStrategy(seed=seed, **kwargs)
     raise ValueError(f"unknown strategy {name!r}")

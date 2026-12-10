@@ -82,7 +82,11 @@ def build_parser():
     p.add_argument("--until-end", action="store_true", help="keep playing until death/winner (default behavior)")
     p.add_argument("--keep-alive", action="store_true", help="do not stop on own death")
     p.add_argument("--seed", type=int, default=1234)
-    p.add_argument("--strategy", choices=["aggressive", "passive", "blind", "manual"], default="aggressive")
+    p.add_argument("--strategy", choices=["aggressive", "passive", "blind", "manual", "onnx-ai"], default="aggressive")
+    p.add_argument("--model-path", default=None, help="onnx-ai: dir with policy.onnx + ae_encoder_d8/d16.onnx")
+    p.add_argument("--model-id", default=None, help="onnx-ai: HF policy repo id (default djmango/openfront-rl; downloads + exports if needed)")
+    p.add_argument("--ae-model-id", default=None, help="onnx-ai: HF autoencoder repo id (default djmango/openfront-tile-autoencoder)")
+    p.add_argument("--onnx-greedy", action="store_true", help="onnx-ai: argmax instead of stochastic sampling")
     p.add_argument("--engine-sidecar", choices=["auto", "off"], default="auto")
     p.add_argument("--blind-spawn-tile", type=int, default=None)
     p.add_argument("--record", default=None, help="JSONL record of server msgs + own intents")
@@ -95,7 +99,11 @@ def build_parser():
     p.add_argument("--listed", action="store_true", help="register public listing (needs subscription in prod)")
     p.add_argument("--duration", type=float, default=None)
     p.add_argument("--seed", type=int, default=1234)
-    p.add_argument("--strategy", choices=["aggressive", "passive", "blind", "manual"], default="aggressive")
+    p.add_argument("--strategy", choices=["aggressive", "passive", "blind", "manual", "onnx-ai"], default="aggressive")
+    p.add_argument("--model-path", default=None, help="onnx-ai: dir with policy.onnx + ae_encoder_d8/d16.onnx")
+    p.add_argument("--model-id", default=None, help="onnx-ai: HF policy repo id (default djmango/openfront-rl; downloads + exports if needed)")
+    p.add_argument("--ae-model-id", default=None, help="onnx-ai: HF autoencoder repo id (default djmango/openfront-tile-autoencoder)")
+    p.add_argument("--onnx-greedy", action="store_true", help="onnx-ai: argmax instead of stochastic sampling")
     p.add_argument("--engine-sidecar", choices=["auto", "off"], default="auto")
     p.add_argument("--record", default=None)
 
@@ -253,8 +261,17 @@ async def play(args, game_id, cluster, letter, git_commit, dev_ep, token,
         pass  # manual user-supplied token, no refresh
     resolver = make_resolver(cluster, letter, dev_ep)
     rng = random.Random(args.seed)
+    strategy_kwargs = {}
+    if args.strategy == "onnx-ai":
+        strategy_kwargs = {
+            "model_dir": getattr(args, "model_path", None),
+            "model_id": getattr(args, "model_id", None),
+            "ae_model_id": getattr(args, "ae_model_id", None),
+            "greedy": bool(getattr(args, "onnx_greedy", False)),
+        }
     strategy = make_strategy(args.strategy, seed=args.seed,
-                             spawn_tile=getattr(args, "blind_spawn_tile", None))
+                             spawn_tile=getattr(args, "blind_spawn_tile", None),
+                             **strategy_kwargs)
     state_box = {"started_timer": False}
 
     def on_message(msg):

@@ -72,6 +72,9 @@ Layout:
   `best_transport_spawn`, `map_info`.
 - `src/openfront_client/strategy.py` — `AggressiveBot` (default), `PassiveBot`,
   `BlindBot`, `ManualStrategy` (stdin JSON intents). Pluggable `decide(State)`.
+  The sibling `openfront_ai_model` repo adds `--strategy onnx-ai` (djmango
+  ppo_v11 ONNX policy) via a lazy import here, a `State.rl_obs` snapshot from
+  the sidecar's `rl_obs` query, and `--model-path/--model-id` CLI flags.
 - `src/openfront_client/turnstile_cfsolve.py` — optional cfsolve provider (below).
 - `src/openfront_client/api.py` — `create_game` / exists / game-info / listing HTTP.
 

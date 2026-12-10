@@ -30,6 +30,7 @@ class HeadlessPlayer:
         self._last_border_tick = -10**9
         self._last_build_tick = -10**9
         self._queries_ready = False
+        self._rl_obs = None
 
     async def _ensure_queries(self, tick):
         if not self.bridge or self._queries_ready:
@@ -100,6 +101,7 @@ class HeadlessPlayer:
             buildables=self._buildables,
             winner=(self.summary or {}).get("winner") if self.summary else None,
             spawned=spawned,
+            rl_obs=self._rl_obs,
         )
 
     async def _maybe_live_stats(self, tick):
@@ -193,6 +195,16 @@ class HeadlessPlayer:
                     self.transport.send_hash(h.get("tick", tick), h.get("hash"))
                 if self.bridge:
                     await self._ensure_queries(tick)
+                # Observation-hungry strategies (onnx-ai) opt in via
+                # wants_rl_obs; query the exact-grid snapshot at their cadence.
+                self._rl_obs = None
+                if self.bridge and getattr(self.strategy, "wants_rl_obs", False):
+                    every = int(getattr(self.strategy, "rl_obs_every_ticks", 15) or 15)
+                    if tick % every == 0:
+                        try:
+                            self._rl_obs = await self.bridge.query("rl_obs", timeout=60.0)
+                        except Exception as e:
+                            log.error("rl_obs query failed at tick %d: %s", tick, e)
                 state = self._state(tick)
                 try:
                     intents_out = self.strategy.decide(state) or []
